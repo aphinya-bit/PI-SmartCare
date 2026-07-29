@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pressure Injury Risk Assessment AI Tool</title>
+<style>
+body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#f5f7fb;color:#1f2937}header{background:#2457a6;color:white;padding:24px}main{max-width:1000px;margin:auto;padding:18px}.card{background:white;border:1px solid #dbe3ef;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,0,0,.05)}h1{margin:0 0 6px}h2{color:#183b73}table{width:100%;border-collapse:collapse}th,td{padding:9px;border-bottom:1px solid #dbe3ef;text-align:left}select,input,textarea{width:100%;padding:9px;border:1px solid #bfc9d8;border-radius:8px;box-sizing:border-box}.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}button{padding:11px 16px;border:0;border-radius:9px;background:#2457a6;color:white;font-weight:bold;cursor:pointer}.secondary{background:#e7edf6;color:#183b73}.score{font-size:40px;font-weight:bold;color:#183b73}.badge{display:inline-block;color:white;padding:7px 10px;border-radius:999px;font-weight:bold}.notice{background:#fff8e6;border-left:5px solid #e4a11b;padding:12px;border-radius:8px;margin-bottom:16px}.result{display:none}.small{font-size:13px;color:#6b7280}.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.checkgrid label{font-weight:normal}.checkgrid input{width:auto}@media(max-width:600px){.checkgrid{grid-template-columns:1fr}}@media print{header,.notice,.input,button{display:none!important}.result{display:block!important}.card{box-shadow:none;border:0}}
+.plan-section{border-left:5px solid #2457a6;padding:12px 14px;margin:12px 0;background:#f8fbff;border-radius:8px}.plan-section h3{margin:0 0 6px;color:#183b73}.escalation{background:#fff1f0;border:1px solid #f5b7b1;color:#7f1d1d;padding:12px;border-radius:8px;margin-top:12px}.summary-box{display:grid;grid-template-columns:1fr 1fr;gap:10px}.summary-box .mini{background:#f8fafc;border:1px solid #dbe3ef;padding:12px;border-radius:10px}@media(max-width:600px){.summary-box{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header><h1>Pressure Injury Risk Assessment AI Tool</h1><div>ระบบสนับสนุนการตัดสินใจทางคลินิกสำหรับประเมิน Braden Scale วิเคราะห์ปัจจัยเสี่ยงเพิ่มเติม และวางแผนการพยาบาลตาม SSKIN+ Bundle</div></header>
+<main>
+<div class="notice"><b>ข้อควรทราบ:</b> เครื่องมือนี้เป็นต้นแบบสนับสนุนการตัดสินใจทางคลินิกแบบอิงกฎ ไม่ใช่เครื่องมือวินิจฉัย และไม่ทดแทนการประเมินของพยาบาลหรือแนวทางของหน่วยงาน</div>
+<div class="grid">
+<section>
+<div class="card input"><h2>ข้อมูลผู้ป่วย</h2><label>รหัสผู้ป่วย/กรณีศึกษา</label><input id="pid" placeholder="เช่น Case-001"><label>อายุ (ปี)</label><input id="age" type="number" value="76"><label>ข้อมูลทางคลินิกสำคัญ</label><textarea id="clinical" rows="4" placeholder="เช่น ใช้เครื่องช่วยหายใจ ได้รับยากดประสาทระดับลึก มะเร็งระยะลุกลาม ภาวะทุพโภชนาการ"></textarea><h3>โรคประจำตัวที่เกี่ยวข้องกับความเสี่ยงแผลกดทับ</h3><div class="checkgrid"><label><input type="checkbox" class="comorb" value="โรคเบาหวาน"> โรคเบาหวาน (DM)</label><label><input type="checkbox" class="comorb" value="โรคความดันโลหิตสูง"> โรคความดันโลหิตสูง (HT)</label><label><input type="checkbox" class="comorb" value="โรคไขมันในเลือดผิดปกติ"> โรคไขมันในเลือดผิดปกติ (DLP)</label><label><input type="checkbox" class="comorb" value="โรคหัวใจและหลอดเลือดหรือภาวะหัวใจล้มเหลว"> โรคหัวใจและหลอดเลือด/ภาวะหัวใจล้มเหลว</label><label><input type="checkbox" class="comorb" value="โรคหลอดเลือดแดงส่วนปลาย"> โรคหลอดเลือดแดงส่วนปลาย (PAD/PVD)</label><label><input type="checkbox" class="comorb" value="โรคหลอดเลือดสมอง"> โรคหลอดเลือดสมอง (CVD/Stroke)</label><label><input type="checkbox" class="comorb" value="โรคไตเรื้อรัง"> โรคไตเรื้อรัง (CKD)</label><label><input type="checkbox" class="comorb" value="ภาวะอ้วน"> ภาวะอ้วน (Obesity)</label></div><label>โรคประจำตัวอื่น ๆ</label><input id="otherComorb" placeholder="ระบุเพิ่มเติม (ถ้ามี)"></div>
+<div class="card input"><h2>Braden Scale</h2><table><tr><th>องค์ประกอบ</th><th>คะแนน</th></tr>
+<tr><td>การรับรู้ความรู้สึก</td><td><select class="b"><option value="1">1 สูญเสียทั้งหมด</option><option value="2">2 จำกัดมาก</option><option value="3">3 จำกัดเล็กน้อย</option><option value="4">4 ปกติ</option></select></td></tr>
+<tr><td>ความชื้น</td><td><select class="b"><option value="1">1 เปียกตลอด</option><option value="2">2 เปียกมาก</option><option value="3">3 เปียกเป็นครั้งคราว</option><option value="4" selected>4 แห้งตามปกติ</option></select></td></tr>
+<tr><td>กิจกรรม</td><td><select class="b"><option value="1">1 นอนบนเตียง</option><option value="2">2 นั่งเก้าอี้</option><option value="3">3 เดินเป็นครั้งคราว</option><option value="4">4 เดินบ่อย</option></select></td></tr>
+<tr><td>การเคลื่อนไหว</td><td><select class="b"><option value="1">1 เคลื่อนไหวไม่ได้</option><option value="2">2 จำกัดมาก</option><option value="3">3 จำกัดเล็กน้อย</option><option value="4">4 ปกติ</option></select></td></tr>
+<tr><td>โภชนาการ</td><td><select class="b"><option value="1">1 แย่มาก</option><option value="2">2 อาจไม่เพียงพอ</option><option value="3">3 เพียงพอ</option><option value="4">4 ดีมาก</option></select></td></tr>
+<tr><td>แรงเสียดสีและแรงเฉือน</td><td><select class="b"><option value="1">1 มีปัญหา</option><option value="2">2 อาจมีปัญหา</option><option value="3">3 ไม่มีปัญหาชัดเจน</option></select></td></tr></table>
+<h3>ปัจจัยเสี่ยงทางคลินิกเพิ่มเติม (Clinical Risk Factors)</h3><div class="checkgrid">
+<label><input type="checkbox" class="extra" value="ใช้เครื่องช่วยหายใจเป็นเวลานาน"> ใช้เครื่องช่วยหายใจเป็นเวลานาน</label>
+<label><input type="checkbox" class="extra" value="ได้รับยากดประสาทระดับลึก"> ได้รับยากดประสาทระดับลึก</label>
+<label><input type="checkbox" class="extra" value="ได้รับยาคลายกล้ามเนื้อ"> ได้รับยาคลายกล้ามเนื้อ</label>
+<label><input type="checkbox" class="extra" value="มีภาวะติดเชื้อหรือความดันโลหิตไม่คงที่ (Sepsis/Shock)"> ติดเชื้อ/ความดันโลหิตไม่คงที่ (Sepsis/Shock)</label>
+<label><input type="checkbox" class="extra" value="ได้รับยากระตุ้นความดันโลหิต (Vasopressor)"> ได้รับยากระตุ้นความดันโลหิต (Vasopressor)</label>
+<label><input type="checkbox" class="extra" value="มีอุปกรณ์ทางการแพทย์กดทับผิวหนัง"> มีอุปกรณ์ทางการแพทย์กดทับ</label>
+<label><input type="checkbox" class="extra" value="มีภาวะทุพโภชนาการหรือซูบผอม"> ทุพโภชนาการ/ซูบผอม</label></div><br>
+<button onclick="assess()">ประเมินความเสี่ยงและสร้างแผน</button> <button class="secondary" onclick="location.reload()">ล้างข้อมูล</button></div>
+</section>
+<aside>
+<div class="card"><h2>คะแนนปัจจุบัน</h2><div class="score" id="live">9</div><div id="liveRisk"><b>เสี่ยงสูงมาก</b></div></div>
+<div class="card result" id="result"><h2>ผลการประเมิน</h2><div class="summary-box"><div class="mini"><b>ผู้ป่วย</b><br><span id="outPatient"></span></div><div class="mini"><b>Braden Scale</b><br><span id="outScore"></span></div><div class="mini"><b>ระดับตาม Braden</b><br><span class="badge" id="badge"></span></div><div class="mini"><b>ระดับแผนการดูแล</b><br><span class="badge" id="careBadge"></span></div></div><p><b>ข้อมูลทางคลินิกสำคัญ:</b> <span id="outClinical"></span></p><p><b>โรคประจำตัว:</b> <span id="outComorb"></span></p><p><b>ปัจจัยเสี่ยงทางคลินิกเพิ่มเติม:</b> <span id="extras"></span></p><div id="escalationBox"></div><div class="plan-section"><h3>เหตุผลประกอบคำแนะนำจากระบบ</h3><div id="aiReason"></div></div></div>
+<div class="card result" id="planCard"><h2>แผน SSKIN+</h2><div id="plan"></div><button onclick="window.print()">พิมพ์/บันทึกเป็น PDF</button></div>
+</aside></div>
+<p class="small">Prototype for education and quality-improvement use • Version 3.0</p>
+</main>
+<script>
+const bs=[...document.querySelectorAll('.b')];bs.forEach(x=>x.onchange=update);
+function total(){return bs.reduce((s,x)=>s+Number(x.value),0)}
+const levels=[
+{id:0,min:19,max:23,th:'ความเสี่ยงต่ำตามคะแนน',en:'Lower risk by score',color:'#157347'},
+{id:1,min:15,max:18,th:'มีความเสี่ยง',en:'At risk',color:'#2f6f9f'},
+{id:2,min:13,max:14,th:'เสี่ยงปานกลาง',en:'Moderate risk',color:'#b26a00'},
+{id:3,min:10,max:12,th:'เสี่ยงสูง',en:'High risk',color:'#d35400'},
+{id:4,min:6,max:9,th:'เสี่ยงสูงมาก',en:'Very high risk',color:'#b42318'}];
+function levelFromScore(n){return levels.find(x=>n>=x.min&&n<=x.max)||levels[4]}
+function selectedExtras(){return [...document.querySelectorAll('.extra:checked')].map(x=>x.value)}function selectedComorbidities(){let c=[...document.querySelectorAll('.comorb:checked')].map(x=>x.value),o=document.getElementById('otherComorb').value.trim();if(o)c.push(o);return c}
+function careLevel(base,count){return levels[Math.min(base.id+(count>=2?1:0),4)]}
+function update(){let n=total(),r=levelFromScore(n);live.textContent=n;liveRisk.innerHTML='<b>'+r.th+'</b>'}
+function planFor(id){return [
+{skin:'ประเมินผิวหนังอย่างน้อยวันละครั้ง และประเมินซ้ำเมื่ออาการหรือความสามารถในการเคลื่อนไหวเปลี่ยนแปลง',surface:'ใช้ที่นอนมาตรฐานที่เหมาะสม ตรวจผ้าปูให้เรียบ แห้ง และไม่มีรอยย่น',move:'ส่งเสริมให้ผู้ป่วยเปลี่ยนท่าหรือเคลื่อนไหวด้วยตนเองตามความสามารถ',moisture:'ดูแลผิวหนังให้สะอาดและแห้ง จัดการความชื้นทันทีเมื่อพบ',nutrition:'คัดกรองภาวะโภชนาการตามแนวทางหน่วยงาน',plus:'ทบทวนความเสี่ยงจากอุปกรณ์ทางการแพทย์และให้คำแนะนำผู้ป่วยหรือญาติ'},
+{skin:'ประเมินผิวหนังอย่างน้อยทุกเวร โดยเน้นบริเวณปุ่มกระดูกและตำแหน่งใต้อุปกรณ์',surface:'พิจารณาพื้นผิวช่วยกระจายแรงกดตามความเหมาะสมของผู้ป่วย',move:'จัดทำแผนเปลี่ยนท่าเฉพาะราย และส่งเสริมการเคลื่อนไหวตามสภาพ',moisture:'ประเมินความชื้นทุกเวร ใช้ผลิตภัณฑ์ปกป้องผิวเมื่อมีความเสี่ยง',nutrition:'คัดกรองโภชนาการและติดตามการได้รับอาหาร โปรตีน และสารน้ำ',plus:'เริ่มบันทึกมาตรการป้องกันและให้ญาติร่วมสังเกตผิวหนัง'},
+{skin:'ตรวจผิวหนังทุกเวรและทุกครั้งที่ทำกิจกรรมที่มีแรงกดหรือแรงเฉือน',surface:'ใช้ที่นอนหรือพื้นผิวกระจายแรงกด และพิจารณาอุปกรณ์ป้องกันส้นเท้า',move:'กำหนดแผนเปลี่ยนท่าเฉพาะราย โดยทั่วไปอย่างน้อยทุก 2 ชั่วโมง หรือตามความทนของผิวหนังและสภาวะไหลเวียน',moisture:'ควบคุมความชื้นอย่างเป็นระบบ ใช้ barrier product เมื่อจำเป็น',nutrition:'ปรึกษาทีมโภชนาการเมื่อคัดกรองพบความเสี่ยงหรือรับประทานได้น้อย',plus:'พิจารณาซิลิโคนโฟมบริเวณปุ่มกระดูกที่มีความเสี่ยง และตรวจผิวหนังใต้แผ่นตามแนวทางหน่วยงาน'},
+{skin:'ประเมินผิวหนังทุกเวรและทุกครั้งที่เปลี่ยนท่า พร้อมบันทึกรอยแดงที่กดไม่จางหรือความผิดปกติทันที',surface:'ใช้ support surface ที่มีประสิทธิภาพในการกระจายแรงกด และยกส้นเท้าให้ลอยเมื่อเหมาะสม',move:'เปลี่ยนท่าตามแผนเฉพาะรายอย่างเคร่งครัด ลดแรงเสียดสีและแรงเฉือนด้วยอุปกรณ์ช่วยยก',moisture:'ประเมินผิวหนังหลังการขับถ่ายหรือเปียกชื้นทุกครั้ง และใช้ผลิตภัณฑ์ปกป้องผิว',nutrition:'ประเมินภาวะโภชนาการเชิงลึกและวางแผนร่วมกับทีมสหสาขาวิชาชีพ',plus:'พิจารณาแผ่นซิลิโคนโฟม 5 ชั้นบริเวณก้นกบหรือส้นเท้า ตรวจตำแหน่งอุปกรณ์ทุกเวร และทบทวนแผนทุกวัน'},
+{skin:'ประเมินผิวหนังทุกเวร ทุกครั้งที่เปลี่ยนท่า และทุกครั้งที่เคลื่อนย้าย โดยเน้นก้นกบ ส้นเท้า ท้ายทอย ใบหู และใต้อุปกรณ์',surface:'ใช้ support surface ประสิทธิภาพสูงตามแนวทางหน่วยงาน ร่วมกับการยกส้นเท้าให้ลอยและลดแรงกดเฉพาะจุด',move:'ใช้แผนเปลี่ยนท่าเฉพาะรายระดับเข้มข้น โดยทั่วไปอย่างน้อยทุก 2 ชั่วโมง หรือตามความทนของผิวหนังและสภาวะไหลเวียน พร้อมใช้อุปกรณ์ช่วยยกทุกครั้ง',moisture:'ควบคุมความชื้นเชิงรุก ดูแลผิวหนังทันทีหลังการขับถ่ายหรือเหงื่อออก และใช้ barrier product ตามข้อบ่งชี้',nutrition:'ประเมินและติดตามพลังงาน โปรตีน และสารน้ำอย่างใกล้ชิดร่วมกับทีมสหสาขาวิชาชีพ',plus:'ใช้หรือพิจารณาแผ่นซิลิโคนโฟม 5 ชั้นบริเวณปุ่มกระดูกที่มีความเสี่ยงสูง ตรวจผิวหนังใต้แผ่นและใต้อุปกรณ์ทุกเวร พร้อมทบทวนแผนทุกวันหรือเมื่ออาการเปลี่ยนแปลง'}][id]}
+function buildReasons(base,care,ex,com){
+let r=[];
+r.push('คะแนน Braden '+total()+' คะแนน จัดอยู่ในระดับ “'+base.th+'”');
+if(ex.length) r.push('พบปัจจัยเสี่ยงทางคลินิกเพิ่มเติม '+ex.length+' ข้อ: '+ex.join(', '));
+if(com.length) r.push('มีโรคประจำตัวที่อาจส่งผลต่อการเคลื่อนไหว การไหลเวียนเลือด หรือการหายของเนื้อเยื่อ: '+com.join(', '));
+if(care.id>base.id) r.push('ระบบจึงเสนอให้ใช้แผน SSKIN+ ที่เข้มข้นขึ้น 1 ระดับ โดยไม่เปลี่ยนคะแนน Braden เดิม');
+else r.push('แผนการดูแลสอดคล้องกับระดับความเสี่ยงตาม Braden ในขณะประเมิน');
+r.push('พยาบาลต้องตรวจสอบความเหมาะสมกับอาการจริงและแนวทางของหน่วยงานก่อนนำไปใช้');
+return '<ul>'+r.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+}
+function assess(){let n=total(),base=levelFromScore(n),ex=selectedExtras(),com=selectedComorbidities(),care=careLevel(base,ex.length),p=planFor(care.id);outPatient.textContent=(pid.value||'ไม่ระบุ')+' | อายุ '+(age.value||'ไม่ระบุ')+' ปี';outScore.textContent=n+' คะแนน';outClinical.textContent=(clinical.value.trim()||'ไม่ระบุ');badge.textContent=base.th+' ('+base.en+')';badge.style.background=base.color;careBadge.textContent=care.th;careBadge.style.background=care.color;outComorb.textContent=com.length?com.join(', '):'ไม่ระบุ';extras.textContent=ex.length?ex.join(', '):'ไม่ระบุ';aiReason.innerHTML=buildReasons(base,care,ex,com);escalationBox.innerHTML=care.id>base.id?'<div class="escalation"><b>ระบบเสนอให้ยกระดับการดูแล 1 ระดับ</b><br>เนื่องจากพบปัจจัยเสี่ยงเพิ่มเติมตั้งแต่ 2 ข้อขึ้นไป โดยคะแนน Braden เดิมยังคงเดิม การตัดสินใจขั้นสุดท้ายขึ้นกับพยาบาลและแนวทางของหน่วยงาน</div>':'';plan.innerHTML='<div class="plan-section"><h3>S — Skin assessment</h3><p>'+p.skin+'</p></div><div class="plan-section"><h3>S — Support surface</h3><p>'+p.surface+'</p></div><div class="plan-section"><h3>K — Keep moving</h3><p>'+p.move+'</p></div><div class="plan-section"><h3>I — Incontinence/Moisture</h3><p>'+p.moisture+'</p></div><div class="plan-section"><h3>N — Nutrition</h3><p>'+p.nutrition+'</p></div><div class="plan-section"><h3>+ — Additional measures</h3><p>'+p.plus+'</p></div><p class="small"><b>ข้อเสนอจากระบบ:</b> ใช้ผลนี้ร่วมกับดุลยพินิจทางคลินิก สภาพผู้ป่วย แนวทางของโรงพยาบาล และการประเมินซ้ำเมื่ออาการเปลี่ยนแปลง</p>';result.style.display='block';planCard.style.display='block'}
+update();
+</script>
+</body></html>
